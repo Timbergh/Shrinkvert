@@ -12,7 +12,7 @@
     <AssemblyName>Shrinkvert</AssemblyName>
     <Product>Shrinkvert</Product>
     <AssemblyTitle>Shrinkvert</AssemblyTitle>
-    <Version>0.1.0</Version>
+    <Version>1.0.0</Version>
     <ApplicationIcon>app.ico</ApplicationIcon>
     <StartupObject>Shrinkvert.App.Program</StartupObject>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>

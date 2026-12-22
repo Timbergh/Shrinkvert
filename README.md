@@ -4,14 +4,13 @@ Convert and compress video, audio and images from the Windows right-click menu.
 
 ## Install
 
-Requires Windows 10 or 11 and the [.NET 10 SDK](https://dotnet.microsoft.com/download).
+Download **[Shrinkvert-Setup.exe](https://github.com/Timbergh/Shrinkvert/releases/latest/download/Shrinkvert-Setup.exe)**
+and run it. It works on 64-bit Windows 10 and 11, and needs no administrator rights.
 
-```powershell
-./install.ps1
-```
+The installer isn't code-signed, so Windows may show a SmartScreen warning. Choose **More info > Run anyway** to continue.
 
-On Windows 11, the entries are under **Show more options** (or Shift + right-click). No administrator rights are needed.
-Run `./uninstall.ps1` to remove everything.
+On Windows 11, the entries are under **Show more options** (or Shift + right-click).
+To uninstall, go to **Settings > Apps > Installed apps**.
 
 FFmpeg is used from `PATH` when available. Otherwise it is downloaded the first time you convert video or audio.
 
@@ -32,9 +31,15 @@ and PNG, BMP, TIFF, ICO and JXL become WebP.
 
 ## Development
 
+Requires the [.NET 10 SDK](https://dotnet.microsoft.com/download).
+
 ```powershell
 dotnet test tests/Shrinkvert.Tests
+./install.ps1    # build and install from source
+./uninstall.ps1  # remove a source install
 ```
+
+Pushing a `v*` tag builds the installer and creates a draft release.
 
 ## License
 
