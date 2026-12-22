@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Shrinkvert.App/Shrinkvert.App.csproj" />
+    <Project Path="src/Shrinkvert.Core/Shrinkvert.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Shrinkvert.Tests/Shrinkvert.Tests.csproj" />
+  </Folder>
+</Solution>

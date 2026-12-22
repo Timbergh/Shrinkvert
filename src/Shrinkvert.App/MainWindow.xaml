@@ -1,0 +1,53 @@
+<Window x:Class="Shrinkvert.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:ClassModifier="internal"
+        Title="Shrinkvert" Icon="app.ico"
+        Width="460" SizeToContent="Height" MaxHeight="560" ResizeMode="CanMinimize"
+        WindowStartupLocation="CenterScreen">
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="Visible" />
+    </Window.Resources>
+    <Window.TaskbarItemInfo>
+        <TaskbarItemInfo x:Name="Taskbar" />
+    </Window.TaskbarItemInfo>
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <ItemsControl x:Name="Jobs" Margin="20,8,20,12" Focusable="False">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <Grid Margin="0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="{Binding FileName}" ToolTip="{Binding FileName}"
+                                       FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                            <TextBlock Margin="0,3,0,0" FontSize="12" TextWrapping="Wrap">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsFailed}" Value="True">
+                                                <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCriticalBrush}" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                                <Run Text="{Binding Action, Mode=OneWay}" /><Run Text="  ·  " /><Run Text="{Binding Status, Mode=OneWay}" />
+                            </TextBlock>
+                            <ProgressBar Margin="0,8,0,0" Maximum="1" AutomationProperties.Name="{Binding FileName}"
+                                         Value="{Binding Fraction, Mode=OneWay}"
+                                         IsIndeterminate="{Binding IsIndeterminate, Mode=OneWay}"
+                                         Visibility="{Binding IsActive, Converter={StaticResource Visible}}" />
+                        </StackPanel>
+                        <Button Grid.Column="1" Margin="16,0,0,0" VerticalAlignment="Center" Content="Cancel"
+                                Click="OnCancel" Visibility="{Binding IsActive, Converter={StaticResource Visible}}" />
+                        <Button Grid.Column="1" Margin="16,0,0,0" VerticalAlignment="Center" Content="Show in folder"
+                                Click="OnShowInFolder" Visibility="{Binding HasOutput, Converter={StaticResource Visible}}" />
+                    </Grid>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </ScrollViewer>
+</Window>
