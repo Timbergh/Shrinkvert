@@ -39,7 +39,13 @@ dotnet test tests/Shrinkvert.Tests
 ./uninstall.ps1  # remove a source install
 ```
 
-Pushing a `v*` tag builds the installer and creates a draft release.
+To build the installer and create a draft release, push a version tag and run the workflow on it:
+
+```powershell
+git tag v1.2.3
+git push origin v1.2.3
+gh workflow run release.yml --ref v1.2.3
+```
 
 ## License
 
